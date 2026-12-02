@@ -2,6 +2,7 @@ import type { GameState, PlayerStats } from '../types';
 import { MAX_SCORE, QUESTIONS_PER_DAY, scoreTitle } from '../utils/scoring';
 import { buildShareText, shareEmoji } from '../utils/share';
 import { CountdownTimer } from './CountdownTimer';
+import { Leaderboard } from './Leaderboard';
 import { ShareButton } from './ShareButton';
 
 interface Props {
@@ -44,6 +45,8 @@ export function ResultsScreen({ state, stats, skewMs, onNewDay }: Props) {
       </div>
 
       <ShareButton text={shareText} />
+
+      <Leaderboard puzzleNumber={state.puzzleNumber} />
 
       <ol className="breakdown" aria-label={`Breakdown of all ${QUESTIONS_PER_DAY} questions`}>
         {state.answers.map((a) => (

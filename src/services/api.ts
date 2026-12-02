@@ -82,3 +82,19 @@ export const submitGuess = (puzzleNumber: number, order: number, guess: number) 
   });
 
 export const fetchStats = () => rpc<PlayerStats>('player_stats', { p_token: playerToken() });
+
+export interface LeaderboardRow { rank: number; name: string; score: number; survived: boolean; isYou?: boolean }
+export interface LeaderboardData {
+  puzzleNumber: number;
+  totalPlayers: number;
+  you: LeaderboardRow | null;
+  top: LeaderboardRow[];
+  error?: string;
+  message?: string;
+}
+
+export const fetchLeaderboard = (puzzleNumber: number) =>
+  rpc<LeaderboardData>('leaderboard', { p_token: playerToken(), p_puzzle_number: puzzleNumber });
+
+export const setPirateName = (name: string) =>
+  rpc<{ ok?: boolean; name?: string; error?: string; message?: string }>('set_pirate_name', { p_token: playerToken(), p_name: name });
