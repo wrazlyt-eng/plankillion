@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { sfx } from '../services/sound';
 import { PLANK_SEGMENTS } from '../utils/scoring';
 
 export type SceneMode = 'play' | 'celebrate';
@@ -25,6 +26,17 @@ export function PirateScene({ position, mode = 'play', speech, shakeKey = 0, coi
   const [walking, setWalking] = useState(false);
   const [falling, setFalling] = useState(false);
   const prev = useRef(position);
+  // easter egg: tap the captain and he introduces himself, then runs laps around the deck
+  const [brax, setBrax] = useState(0);
+  const braxTimer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(braxTimer.current), []);
+  const tapCaptain = () => {
+    if (brax) return;
+    setBrax(Date.now());
+    sfx.ahoy();
+    sfx.patter();
+    braxTimer.current = setTimeout(() => setBrax(0), 3200);
+  };
 
   useEffect(() => {
     const before = prev.current;
@@ -92,7 +104,24 @@ export function PirateScene({ position, mode = 'play', speech, shakeKey = 0, coi
         {/* ship */}
         <g className="ship">
           <Ship />
-          <Captain impatient={danger >= 5} cheering={mode === 'celebrate'} />
+          <g
+            className={`captain-tap${brax ? ' running' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-label="The captain"
+            onClick={tapCaptain}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapCaptain(); } }}
+          >
+            <g className="captain-runx" key={`rx-${brax}`}>
+              <g className="captain-flip" key={`fl-${brax}`}>
+                <g className="captain-bob" key={`bb-${brax}`}>
+                  <Captain impatient={danger >= 5 && !brax} cheering={mode === 'celebrate' || !!brax} />
+                </g>
+              </g>
+            </g>
+            {/* bigger invisible tap target */}
+            <rect x="80" y="40" width="44" height="74" fill="transparent" />
+          </g>
           {mode === 'celebrate' && <Chest />}
           {mode === 'celebrate' && (
             <g transform="translate(32 110)">
@@ -132,7 +161,11 @@ export function PirateScene({ position, mode = 'play', speech, shakeKey = 0, coi
           <path d={wavePath(176, 4)} fill="#1b7f9c" opacity="0.92" stroke="#352c27" strokeWidth="2.5" />
         </g>
       </svg>
-      {speech && <div className="speech" key={speech} aria-live="polite">{speech}</div>}
+      {brax ? (
+        <div className="speech braxton" key={`brax-${brax}`} aria-live="polite">Me matey, I am Sir Braxton!</div>
+      ) : (
+        speech && <div className="speech" key={speech} aria-live="polite">{speech}</div>
+      )}
       {coinsKey > 0 && <Coins key={coinsKey} />}
     </div>
   );

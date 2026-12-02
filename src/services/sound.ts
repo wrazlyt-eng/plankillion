@@ -69,6 +69,16 @@ export const sfx = {
     noise(0, 0.7, 0.35, 900);
     tone(400, 0, 0.3, 'sine', 0.08, 80);
   },
+  ahoy() {
+    if (!enabled) return;
+    // jaunty little sea-shanty flourish
+    [[392, 0], [523, 0.1], [659, 0.2], [587, 0.32], [784, 0.44]].forEach(([f, t]) => tone(f, t, 0.16, 'square', 0.05));
+  },
+  patter() {
+    if (!enabled) return;
+    // quick boot steps on the deck while he runs
+    for (let i = 0; i < 16; i++) noise(0.35 + i * 0.17, 0.04, 0.12, 500 + (i % 2) * 250);
+  },
   chest() {
     if (!enabled) return;
     tone(392, 0, 0.15, 'triangle', 0.1);

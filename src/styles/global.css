@@ -187,6 +187,32 @@ a { color: var(--ocean); }
 .captain-foot { transform-origin: 104px 118px; animation: tap 0.5s ease-in-out infinite; }
 @keyframes tap { 50% { transform: rotate(-12deg); } }
 .captain.impatient .captain-foot { animation-duration: 0.25s; }
+/* easter egg: Sir Braxton runs around the deck when tapped */
+.captain-tap { cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.captain-tap.running .captain-runx { animation: brax-run 3s ease-in-out both; }
+.captain-tap.running .captain-flip { transform-origin: 101px 90px; animation: brax-flip 3s linear both; }
+.captain-tap.running .captain-bob { animation: brax-bob 0.17s ease-in-out 17 alternate; }
+.captain-tap.running .captain-foot { animation-duration: 0.12s; }
+@keyframes brax-run {
+  0%, 8% { transform: translateX(0); }
+  42%, 47% { transform: translateX(-78px); }
+  80%, 84% { transform: translateX(22px); }
+  100% { transform: translateX(0); }
+}
+@keyframes brax-flip {
+  0%, 7.9% { transform: scaleX(1); }
+  8%, 46.9% { transform: scaleX(-1); }
+  47%, 83.9% { transform: scaleX(1); }
+  84%, 99.9% { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+@keyframes brax-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.speech.braxton { left: 4%; transform: none; max-width: 60%; animation: brax-pop 0.3s ease-out both; }
+.speech.braxton::after {
+  content: ''; position: absolute; left: 28%; bottom: -9px;
+  border: 8px solid transparent; border-top-color: var(--ink); border-bottom: 0;
+}
+@keyframes brax-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .sweat { animation: drip 1s ease-in infinite; }
 @keyframes drip { from { transform: translateY(0); opacity: 1; } to { transform: translateY(8px); opacity: 0; } }
 .floating { animation: float 2.4s ease-in-out infinite; }
@@ -417,7 +443,8 @@ a { color: var(--ocean); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  .cloud, .wave-back, .wave-front, .ship, .flag, .fin, .fin-flip, .captain-foot, .sparkle, .floating, .sweat, .pirate-body { animation: none !important; }
+  .cloud, .wave-back, .wave-front, .ship, .flag, .fin, .fin-flip, .captain-foot, .sparkle, .floating, .sweat, .pirate-body,
+  .captain-runx, .captain-flip, .captain-bob { animation: none !important; }
 }
 
 /* ---------------------------------------------------------------- leaderboard */
