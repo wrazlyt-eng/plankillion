@@ -1,0 +1,38 @@
+.admin { max-width: 1100px; margin: 0 auto; padding: 16px; color: #1f2933; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+body:has(.admin) { background: #eef2f4; }
+.admin h1 { margin: 0 0 12px; font-size: 24px; }
+.admin h2 { margin: 0 0 10px; font-size: 18px; }
+.admin h3 { font-size: 15px; margin: 16px 0 6px; }
+.admin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.admin-head nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.admin button { border: 1px solid #9aa5b1; background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+.admin button.on { background: #173b4a; color: #fff; border-color: #173b4a; }
+.admin button.danger { color: #b64d3d; }
+.admin button:disabled { opacity: 0.5; }
+.admin-card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow-x: auto; }
+.admin input, .admin select, .admin textarea { font: inherit; padding: 6px 8px; border: 1px solid #9aa5b1; border-radius: 6px; max-width: 100%; }
+.admin textarea { width: 100%; min-height: 60px; }
+.admin label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.admin label.check { flex-direction: row; align-items: center; }
+.admin .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.admin .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 8px 0; justify-content: space-between; }
+.admin .row > label { flex-direction: column; }
+.admin table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.admin th, .admin td { text-align: left; padding: 6px; border-bottom: 1px solid #e4e7eb; vertical-align: top; }
+.admin tr.inactive td { opacity: 0.5; }
+.admin td.actions { white-space: nowrap; }
+.admin .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.admin .kpi { background: #f5f7fa; border-radius: 8px; padding: 10px; }
+.admin .kpi b { display: block; font-size: 22px; }
+.admin .kpi span { font-size: 12px; color: #52606d; }
+.admin .err { color: #b64d3d; font-weight: 600; white-space: pre-wrap; }
+.admin .ok { color: #2f6f3a; font-weight: 600; white-space: pre-wrap; }
+.admin .warn { background: #fff4d6; border: 1px solid #ebc467; padding: 8px; border-radius: 6px; font-weight: 600; }
+.admin .muted { color: #52606d; font-size: 13px; }
+.admin .big { font-size: 20px; font-weight: 700; }
+.admin .login { max-width: 360px; display: flex; flex-direction: column; gap: 8px; }
+.admin .editor > label { margin-bottom: 8px; }
+.admin .preview { background: #f6e7c4; border-radius: 8px; padding: 10px; margin: 10px 0; color: #352c27; }
+.admin details { border-bottom: 1px solid #e4e7eb; padding: 6px 0; }
+.admin summary { cursor: pointer; font-weight: 600; }
+.admin ol { margin: 6px 0; font-size: 13px; }
