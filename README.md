@@ -33,7 +33,7 @@ and walks further out on the plank the worse they guess. Fall off and you finish
 
 ### Daily reset
 Puzzles are keyed by date in `America/New_York`, so the game resets at midnight Eastern, DST included.
-Puzzle #1 was 2026-12-01. A `pg_cron` job (`plankillion-schedule-puzzles`, 05:17 UTC) keeps 36 days scheduled, and
+Puzzle #1 was 2026-12-01. A `pg_cron` job (`plankillion-schedule-puzzles`, 05:17 UTC) keeps the next 5 days scheduled, and
 `play_today` creates the day's puzzle on demand if it's missing. Scheduling is idempotent (unique date/number plus an
 advisory lock). Questions don't repeat until the verified pool is used up; then the least recently used come back.
 

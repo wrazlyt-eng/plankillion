@@ -59,8 +59,8 @@ on conflict (question_text) do update set
   timeline_format = excluded.timeline_format, scoring_threshold = excluded.scoring_threshold,
   answer_display = excluded.answer_display, explanation = excluded.explanation, source_url = excluded.source_url;
 
--- Schedule the next 36 days of puzzles (idempotent).
-select public.ensure_puzzles(36);
+-- Schedule the next 5 days of puzzles (idempotent).
+select public.ensure_puzzles(5);
 `;
 
 writeFileSync(new URL('../supabase/seed.sql', import.meta.url), sql);

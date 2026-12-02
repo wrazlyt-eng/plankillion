@@ -296,7 +296,7 @@ function Schedule({ api }: { api: Api }) {
     <>
       <section className="admin-card">
         <h2>Schedule</h2>
-        <p className="muted">A daily job keeps the next 36 days scheduled automatically. Scheduling never changes puzzles that already exist.</p>
+        <p className="muted">A daily job keeps the next 5 days scheduled automatically. Scheduling never changes puzzles that already exist.</p>
         <div className="row">
           <label>Days ahead <input type="number" min={1} max={400} value={days} onChange={(e) => setDays(Number(e.target.value))} /></label>
           <button onClick={schedule}>Schedule now</button>
